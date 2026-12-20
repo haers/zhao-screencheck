@@ -203,7 +203,10 @@ function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = t("zh-CN", "en");
-    document.title = "ScreenCheck · " + t("屏幕检测", "Display tests");
+    document.title = t(
+      "ScreenCheck 屏幕检测｜坏点、漏光与多屏对比",
+      "ScreenCheck | Monitor Tests and Multi-Screen Comparison",
+    );
   }, [en]);
   const [hint, setHint] = useState(false);
   useEffect(() => {

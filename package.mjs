@@ -19,9 +19,16 @@ const page = source
 write("dist/index.html", page);
 write(
   "dist/ScreenCheck.html",
-  page.replace(/<head>[\s\S]*?<\/head>/, (head) =>
-    head.replace(/<link[^>]+>|<meta property="og:image"[^>]*>/g, ""),
-  ),
+  page
+    .replace(/<head>[\s\S]*?<\/head>/, (head) =>
+      head
+        .replace(
+          /<link[^>]+>|<meta (?:property="og:|name="twitter:)[^>]*>/g,
+          "",
+        )
+        .replace("</head>", '<meta name="robots" content="noindex"></head>'),
+    )
+    .replace(/<p><a href="[^"]+ScreenCheck.html"[^>]*>[^<]+<\/a><\/p>/, ""),
 );
 const paths = [
   "./",
